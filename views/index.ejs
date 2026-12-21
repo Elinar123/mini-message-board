@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Messageboard</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Mini Messageboard</h1>
+            <a href="/new" class="new-message-btn">Create a New Message</a>
+        </header>
+
+        <section class="messages-section">
+            <h2>Messages</h2>
+
+            <% if (messages.length === 0) { %>
+                <p class="empty-message">No messages yet. Be the first to post!</p>
+            <% } %>
+
+            <% messages.forEach(message => { %>
+                <article class="message-card">
+                    <div class="message-header">
+                        <h3><%= message.user %></h3>
+                        <small><%= message.added.toLocaleString() %></small>
+                    </div>
+
+                    <p><%= message.text %></p>
+                    <a href="/message/<%= message.id %>" class="open-message-btn">
+                        Open Message
+                    </a>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+</body>
+</html>

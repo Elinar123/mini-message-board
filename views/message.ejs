@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Details | Mini Messageboard</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Message Details</h1>
+            <a href="/" class="new-message-btn">Back to Messages</a>
+        </header>
+
+        <section class="message-detail-card">
+            <div class="message-detail-header">
+                <div>
+                    <span class="detail-label">Posted by</span>
+                    <h2><%= message.user %></h2>
+                </div>
+
+                <span class="message-id">#<%= message.id %></span>
+            </div>
+
+            <div class="message-detail-content">
+                <span class="detail-label">Message</span>
+                <p><%= message.text %></p>
+            </div>
+
+            <div class="message-detail-footer">
+                <span class="detail-label">Date posted</span>
+                <p><%= message.added.toLocaleString() %></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
