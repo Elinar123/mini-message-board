@@ -17,16 +17,22 @@
         <section class="form-section">
             <h2>Share your thoughts</h2>
 
-            <form action="/new" method="POST" class="message-form">
+            <form action="/new" method="POST" class="message-form" novalidate>
                 <div class="form-group">
                     <label for="user">Your Name</label>
                     <input
                         type="text"
                         id="user"
                         name="user"
+                        value="<%= formData.user || '' %>"
                         placeholder="Enter your name"
                         required
                     >
+                    <% const userError = errors.find(error => error.path === 'user'); %>
+                    
+                    <% if (userError) { %>
+                        <p class="error-message"><%= userError.msg %></p>
+                    <% } %>
                 </div>
 
                 <div class="form-group">
@@ -37,7 +43,12 @@
                         rows="5"
                         placeholder="What's on your mind?"
                         required
-                    ></textarea>
+                    ><%= formData.text || '' %></textarea>
+                    <% const messError = errors.find(error => error.path === 'text'); %>
+                    
+                    <% if (messError) { %>
+                        <p class="error-message"><%= messError.msg %></p>
+                    <% } %>
                 </div>
 
                 <button type="submit" class="submit-btn">Post Message</button>

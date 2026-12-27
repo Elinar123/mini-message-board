@@ -1,5 +1,5 @@
 const messageArr = require('../data/data');
-
+const {validationResult} = require('express-validator')
 
 function displayMessage(req, res){
     res.render("index", { messages : messageArr });
@@ -8,14 +8,33 @@ function displayMessage(req, res){
 
 
 function renderMessagePage(req, res) {
-    res.render('form');
+    res.render('form', {errors: [], 
+                        formData: {}
+    });
 
 }
 
 
+
+
 function newMessage(req, res){
 
+
+   const errors = validationResult(req);
+ 
+
+     if(!errors.isEmpty()){
+         return res.status(400).
+         render('form', {errors: errors.array(), 
+                         formData: req.body         
+         });
+
+     }
+
+
    let newId = messageArr.length === 0 ? 1 : messageArr.at(-1).id + 1;
+
+
     
     messageArr.push({id: newId,
                      text: req.body.text,
@@ -25,6 +44,9 @@ function newMessage(req, res){
     res.redirect('/');
     
 }
+
+
+
 
 
 function showIndiMessage(req, res) {

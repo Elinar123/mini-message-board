@@ -295,3 +295,11 @@ body {
         padding: 20px;
     }
 }
+
+.error-message {
+    color: #b91c1c;
+    margin-top: 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
