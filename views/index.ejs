@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Messageboard</title>
     <link rel="stylesheet" href="/main.css">
+    <script src="/main.js" defer></script>
 </head>
-<body>
+<body data-has-errors="<%= errors.length > 0 %>">
     <main class="container">
         <header class="page-header">
             <h1>Mini Messageboard</h1>
-            <a href="/new" class="new-message-btn">Create a New Message</a>
         </header>
 
         <section class="messages-section">
@@ -34,6 +34,31 @@
                     </a>
                 </article>
             <% }) %>
+            <div id="latest-message"></div>
+        </section>
+
+         <section class="form-section">
+            <form id="message-form" action="/new" method="POST" class="message-form" novalidate>
+
+                <div class="composer-row">
+                    <textarea
+                        id="text"
+                        name="text"
+                        rows="1"
+                        placeholder="Write a message..."
+                        aria-label="Write a message"
+                    ><%= formData.text || '' %></textarea>
+
+                    <button type="submit" class="send-btn">➤</button>
+                </div>
+
+            <% const messError = errors.find(error => error.path === 'text'); %>
+
+            <% if (messError) { %>
+                <p class="error-message"><%= messError.msg %></p>
+            <% } %>
+
+             </form>
         </section>
     </main>
 </body>

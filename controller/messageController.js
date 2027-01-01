@@ -1,15 +1,12 @@
-const messageArr = require('../data/data');
-const {validationResult} = require('express-validator')
+const {validationResult} = require('express-validator');
+const {displayMessageQuery, newMessageQuery, getMessageByIdQuery} = require('../db/query');
 
-function displayMessage(req, res){
-    res.render("index", { messages : messageArr });
+async function displayMessage(req, res){
+    const messages = await displayMessageQuery();
 
-}
-
-
-function renderMessagePage(req, res) {
-    res.render('form', {errors: [], 
-                        formData: {}
+    res.render("index", { messages,
+                          errors: [],
+                          formData: {}
     });
 
 }
@@ -17,31 +14,29 @@ function renderMessagePage(req, res) {
 
 
 
-function newMessage(req, res){
+async function newMessage(req, res){
 
 
    const errors = validationResult(req);
  
 
      if(!errors.isEmpty()){
+         const messages = await displayMessageQuery();
+
          return res.status(400).
-         render('form', {errors: errors.array(), 
-                         formData: req.body         
+         render('index', {messages,
+                          errors: errors.array(), 
+                          formData: req.body         
          });
 
      }
 
 
-   let newId = messageArr.length === 0 ? 1 : messageArr.at(-1).id + 1;
-
-
     
-    messageArr.push({id: newId,
-                     text: req.body.text,
-                     user: req.body.user,
-                     added: new Date()});
+    await newMessageQuery(req.body);
 
-    res.redirect('/');
+    //A div element inside ejs that acts as an invisible anchor
+    res.redirect('/#latest-message');
     
 }
 
@@ -49,18 +44,25 @@ function newMessage(req, res){
 
 
 
-function showIndiMessage(req, res) {
-    const chosenId = Number(req.params.id);
+async function showIndiMessage(req, res) {
+        const chosenId = Number(req.params.id);
 
-    const chosenUser = messageArr.find(userId => userId.id === chosenId);
+        if (!Number.isInteger(chosenId) || chosenId <= 0) {
+        return res.status(400).send('Invalid message ID');
+         }
 
-    if(!chosenUser){
-        res.status(404).send("message not found!");
-    }
 
-    res.render('message', {message: chosenUser});
+        const message = await getMessageByIdQuery(chosenId);
+
+        if(!message){
+            return res.status(404).send('Message not found');
+        }
+
+        res.render('message', {message});
+            
+    
 }
 
 
 
-module.exports = {displayMessage, newMessage, renderMessagePage, showIndiMessage};
+module.exports = {displayMessage, newMessage, showIndiMessage};
